@@ -40,5 +40,26 @@
     "file": "novels/易感-東度日",
     "cover": "https://raw.githubusercontent.com/nestlogd/LoveLane/refs/heads/main/covers/%E6%98%93%E6%84%9F.png",
     "tag": "ABO"
-  }
+  },
+  {
+    "id": "book-007",
+    "title": "南方海嘯-卡比丘",
+    "file": "novels/南方海嘯-卡比丘",
+    "cover": "https://raw.githubusercontent.com/nestlogd/LoveLane/refs/heads/main/covers/%E5%8D%97%E6%96%B9%E6%B5%B7%E5%98%AF.jpg",
+    "tag": ["現代都市","歡喜冤家"]
+  },
+  {
+    "id": "book-008",
+    "title": "燎原-不問三九",
+    "file": "novels/燎原-不問三九",
+    "cover": "https://raw.githubusercontent.com/nestlogd/LoveLane/refs/heads/main/covers/%E7%87%8E%E5%8E%9F-.jpg",
+    "tag": "都市情緣"
+  },
+  {
+    "id": "book-009",
+    "title": "陳年烈狗-不問三九",
+    "file": "novels/陳年烈狗-不問三九",
+    "cover": "https://raw.githubusercontent.com/nestlogd/LoveLane/refs/heads/main/covers/%E9%99%B3%E5%B9%B4%E7%83%88%E7%8B%97.jpg",
+    "tag": "破鏡重圓"
+  },
 ]
