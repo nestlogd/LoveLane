@@ -1,0 +1,16 @@
+[
+  {
+    "id": "book-001",
+    "title": "範例：我們的甜蜜戀愛日常",
+    "file": "novels/甜寵長篇小說.txt",
+    "cover": "",
+    "tag": "現代甜寵"
+  },
+  {
+    "id": "book-002",
+    "title": "範例：盛夏與你的約定",
+    "file": "novels/校園戀愛故事.docx",
+    "cover": "https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?w=300",
+    "tag": "校園純愛"
+  }
+]
