@@ -501,9 +501,23 @@ async function makeChaptersAsync(raw, onProgress) {
   const patterns = [
     /^(?:第[〇零一二三四五六七八九十百千\d]+[章回節卷部篇集話话].{0,45}|序章|楔子|前言|後記|番外(?:篇)?(?:.{0,35})?)$/,
     /^(?:chapter|chap\.?)\s*[\d〇零一二三四五六七八九十百千ivxlcdm]+(?:\s*[:：.、\-—]\s*.*)?$/i,
-    /^第\s*\d+\s*(?:章|回|節|卷|話|话)(?:\s*[:：、.．\-—]\s*.*)?$/
+    /^第\s*\d+\s*(?:章|回|節|卷|話|话)(?:\s*[:：、.．\-—]\s*.*)?$/,
+    /^\s*[\(（]\s*\d+\s*[\)）]\s*$/ // 支援 (1), (2), （1）, （2）
   ];
-  const isHeading = s => s.length <= 55 && (patterns.some(p => p.test(s)) || /^【.{1,30}】$/.test(s));
+
+  // 智慧判斷：
+  // 1. 符合標準章節格式 (第X章、Chapter 1、(1) 等)
+  // 2. 或是用 【】 包覆，但字數小於 20 且不包含句號、問號等標點符號（確保是標題而不是日記內文）
+  const isHeading = s => {
+    if (patterns.some(p => p.test(s))) return true;
+    if (/^【[^】]{1,20}】$/.test(s)) {
+      // 排除包含常見內文標點符號的句子，避免把日記誤認為標題
+      if (!/[，。！？；：「」『』、]/g.test(s)) {
+        return true;
+      }
+    }
+    return false;
+  };
 
   let starts = [];
   const CHUNK_SIZE = 12000;
