@@ -1,16 +1,16 @@
 [
   {
     "id": "book-001",
-    "title": "½d¨Ò¡G§Ú­Ìªº²¢»eÅÊ·R¤é±`",
-    "file": "novels/²¢Ãdªø½g¤p»¡.txt",
+    "title": "æœ¬èƒ½éŠæˆ²-åœ¨ä¸‹å°ç¥J",
+    "file": "novels/æœ¬èƒ½éŠæˆ²-åœ¨ä¸‹å°ç¥J",
     "cover": "",
-    "tag": "²{¥N²¢Ãd"
+    "tag": "ç¾ä»£ç”œå¯µ"
   },
   {
     "id": "book-002",
-    "title": "½d¨Ò¡G²±®L»P§Aªº¬ù©w",
-    "file": "novels/®Õ¶éÅÊ·R¬G¨Æ.docx",
+    "title": "ç¯„ä¾‹ï¼šç››å¤èˆ‡ä½ çš„ç´„å®š",
+    "file": "novels/æ ¡åœ’æˆ€æ„›æ•…äº‹.docx",
     "cover": "https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?w=300",
-    "tag": "®Õ¶é¯Â·R"
+    "tag": "æ ¡åœ’ç´”æ„›"
   }
 ]
