@@ -68,5 +68,12 @@
     "file": "novels/奇洛李维斯回信-清明谷雨",
     "cover": "https://github.com/nestlogd/LoveLane/blob/main/covers/%E5%A5%87%E6%B4%9B%E6%9D%8E%E7%B6%AD%E6%96%AF%E5%9B%9E%E4%BF%A1.jpg?raw=true",
     "tag": ["港風","暗戀成真"]
+  },
+  {
+    "id": "book-011",
+    "title": "煙灰-風弄",
+    "file": "novels/煙灰-風弄",
+    "cover": "https://raw.githubusercontent.com/nestlogd/LoveLane/refs/heads/main/covers/%E7%85%99%E7%81%B0.webp",
+    "tag": ["強強","黑道警匪"]
   }
 ]
