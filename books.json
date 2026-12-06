@@ -33,5 +33,12 @@
     "file": "novels/初三的六一兒童節-蛇蠍點點",
     "cover": "https://raw.githubusercontent.com/nestlogd/LoveLane/refs/heads/main/covers/%E5%88%9D%E4%B8%89%E7%9A%84%E5%85%AD%E4%B8%80%E5%85%92%E7%AB%A5%E7%AF%80.jpg",
     "tag": ["港風黑幫","年下"]
+  },
+  {
+    "id": "book-006",
+    "title": "易感-東度日",
+    "file": "novels/易感-東度日",
+    "cover": "https://raw.githubusercontent.com/nestlogd/LoveLane/refs/heads/main/covers/%E6%98%93%E6%84%9F.png",
+    "tag": "ABO"
   }
 ]
