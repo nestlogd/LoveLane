@@ -75,5 +75,12 @@
     "file": "novels/煙灰-風弄",
     "cover": "https://raw.githubusercontent.com/nestlogd/LoveLane/refs/heads/main/covers/%E7%85%99%E7%81%B0.webp",
     "tag": ["強強", "黑道警匪"]
+  },
+   {
+    "id": "book-012",
+    "title": "跨界演員-北南",
+    "file": "novels/跨界演員-北南",
+    "cover": "https://raw.githubusercontent.com/nestlogd/LoveLane/refs/heads/main/covers/%E7%85%99%E7%81%B0.webp",
+    "tag": ["年下", "娛樂圈"]
   }
 ]
