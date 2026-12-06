@@ -509,35 +509,23 @@ async function loadCatalog() {
   renderLibrary();
 }
 
-/* =========================================================================
-   最終極完美版：高靈敏度 + 對話/表情包/省略號 100% 防誤判分章引擎
-   ========================================================================= */
 async function makeChaptersAsync(raw, onProgress) {
   const cleanText = raw.replace(/\r\n?/g, '\n').replace(/\u00a0/g, ' ');
   const lines = cleanText.split('\n');
   const totalLines = lines.length;
 
   const patterns = [
-    // 標準中文章節：第一章、第12回、序章、楔子、前言、後記、番外
     /^(?:第[〇零一二三四五六七八九十百千\d]+[章回節卷部篇集話话].{0,45}|序章|楔子|前言|後記|番外(?:篇)?(?:.{0,35})?)$/,
-    // 英文 Chapter 格式
-    /^(?:chapter|chap\.?)\s*[\d〇零一二三四五六七八九十百千ivxlcdm]+(?:\s*[:：.、\-—]\s*.*)?$/i,
-    // 數字編號格式：1. 標題 / 01、標題 / (1) / （1）
-    /^\s*[\(（]\s*\d{1,4}\s*[\)）]\s*$/,
-    /^\s*[\d０-９]{1,4}\s*[、.．]\s*[^\d\s].{0,35}$/,
-    // 特殊裝飾符號開頭加數字：☆、1 / ★ 02
-    /^[☆★◆◇●○■□▲△▼▽※＊*]\s*[.,、.．:：\-\s]*\d{1,4}.{0,40}$/
+    /^(?:chapter|chap\.?)\s*[\d〇零一二三四五六七八九十百千ivxlcdm]+(?:\s*[:：.v\-—]\s*.*)?$/i,
+    /^第\s*\d+\s*(?:章|回|節|卷|話|话)(?:\s*[:：、.．\-—]\s*.*)?$/,
+    /^\s*[\(（]\s*\d+\s*[\)）]\s*$/,
+    /^[☆★◆◇●○■□▲△▼▽※＊*]\s*[.,、.．:：\-\s]*\d+.{0,40}$/,
+    /^\s*[\d０-９]{1,4}\s*[、.．\.．\s]\s*[^\d\s].{0,35}$/
   ];
 
   const isHeading = s => {
     if (!s || s.length > 55) return false;
-
-    // 1. 絕不把包含任何標準句讀標點或對話引號的行當成章節
     if (/[。！？；“"‘’“”「」『』]/g.test(s)) return false;
-
-    // 2. 針對 【...】 的嚴格白名單機制：
-    //    只有當括號裡面明確是「第X章/回/節/話」、「序章/楔子/番外/後記」或「純數字編號（如 【01】、【12】）」時才算章節！
-    //    像 【……】、【猫猫想知道jpg】 或任何短句、表情包、內文心理活動，全部強制當成普通內文！
     if (/^【.*】$/.test(s)) {
       const inner = s.slice(1, -1).trim();
       if (/^(?:第[〇零一二三四五六七八九十百千\d]+[章回節卷部篇集話话].{0,30}|序章|楔子|前言|後記|番外(?:篇)?(?:.{0,25})?|\d{1,4})$/.test(inner)) {
@@ -545,10 +533,7 @@ async function makeChaptersAsync(raw, onProgress) {
       }
       return false;
     }
-
-    // 3. 比對所有標準章節正則表達式
     if (patterns.some(p => p.test(s))) return true;
-
     return false;
   };
 
@@ -629,7 +614,15 @@ function renderLibrary() {
   $('bookCount').textContent = `(${catalog.length})`;
 
   if (!shown.length) {
-    const emptyHtml = '<div class="empty">目前沒有符合條件的小說<br><small>若剛部署完成，請確認 GitHub 已建立 books.json</small></div>';
+    let emptyHtml = '';
+    if (filter === 'fav') {
+      emptyHtml = '<div class="empty">還沒有收藏談戀愛的小說唷～<br><small>快去幫喜歡的小說點擊星星★吧！</small></div>';
+    } else if (kw) {
+      emptyHtml = '<div class="empty">找不到符合條件的小說</div>';
+    } else {
+      emptyHtml = '<div class="empty">目前書櫃空空如也，快來新增或匯入小說吧！</div>';
+    }
+
     list.innerHTML = emptyHtml;
     homeGrid.innerHTML = emptyHtml;
     return;
