@@ -532,15 +532,15 @@ async function makeChaptersAsync(raw, onProgress) {
   const isHeading = s => {
     if (!s || s.length > 55) return false;
     
-    // 防誤判：如果整行被引號包住，或是帶有完整句號、問號、驚嘆號，或包含對話常用標點，絕不當成章節
-    if (/^[「『“"‘'（\(]/.test(s) && /[」』”"’'\)）]$/.test(s)) return false;
-    if (/[。！？；]/.test(s)) return false;
+    // 【終極防誤判】：只要包含句號、問號、驚嘆號、分號、引號，絕對不是章節標題！
+    // 這樣像 【……】 或 【真的嗎？】 的對話就會完全被當作普通內文。
+    if (/[。！？；“"‘’“”「」『』]/g.test(s)) return false;
 
     // 檢查是否符合常見章節格式
     if (patterns.some(p => p.test(s))) return true;
 
-    // 檢查用 【】 包覆的短標題（排除包含逗號句號的長日記內文）
-    if (/^【[^】]{1,25}】$/.test(s) && !/[，。！？；：「」『』、]/g.test(s)) return true;
+    // 檢查用 【】 包覆的短標題（且內部不能有任何逗號或對話符號）
+    if (/^【[^】]{1,20}】$/.test(s) && !/[，、]/g.test(s)) return true;
 
     return false;
   };
