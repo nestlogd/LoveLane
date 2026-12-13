@@ -94,12 +94,28 @@ header{
 .home-card:hover{border-color:var(--accent);background:var(--hover);transform:translateY(-1px)}
 .home-card .book-cover{width:54px;height:74px;font-size:13px}
 
-.reading-area{max-width:740px;width:100%;margin:0 auto;padding:28px clamp(18px,5vw,54px) 60px;flex:1;position:relative;display:none}
+.reading-area{max-width:740px;width:100%;margin:0 auto;padding:28px clamp(18px,5vw,54px) 48px;flex:1;position:relative;display:none}
 .chapter-heading{text-align:center;margin:4px 0 28px;padding-bottom:16px;border-bottom:1px dashed var(--line)}
 .chapter-heading h1{font-size:22px;line-height:1.45;margin:0 0 8px}
 .chapter-heading span{font-size:12px;color:var(--muted)}
 .content{font-size:var(--reader-size);line-height:2.05;letter-spacing:.035em;overflow-wrap:anywhere;word-break:break-word;user-select:text}
 .content p{margin:0 0 1.15em;text-indent:2em;scroll-margin-top:80px}
+
+/* 章節文末快捷切換區 */
+.chapter-end-nav{
+  margin-top:36px;padding-top:22px;border-top:1px dashed var(--line);
+  display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;
+}
+.chapter-end-nav button{
+  padding:12px 14px;font-size:14px;font-weight:650;border-radius:12px;
+  background:var(--panel);border:1px solid var(--line);
+}
+.chapter-end-nav button.primary-next{
+  background:var(--accent);color:#fff;border-color:var(--accent);
+}
+.chapter-end-nav button.primary-next:disabled{
+  background:var(--panel);color:var(--text);border-color:var(--line);
+}
 
 .page-nav{display:none;justify-content:space-between;align-items:center;gap:10px;padding:16px 20px;border-top:1px solid var(--line);background:var(--panel)}
 .page-info{font-size:12px;color:var(--muted)}
@@ -146,7 +162,7 @@ header{
   body.reading-mode .app{display:block;margin:0;padding:0;max-width:100%}
   body.reading-mode .reader{border:0;border-radius:0;min-height:100dvh;background:transparent}
   body.reading-mode .reading-area{
-    padding:calc(68px + var(--safe-top)) 20px calc(92px + var(--safe-bottom));
+    padding:calc(68px + var(--safe-top)) 20px calc(120px + var(--safe-bottom));
     min-height:100dvh;
   }
   body.reading-mode .sidebar{
@@ -302,6 +318,12 @@ header{
         <span id="chapterNumber"></span>
       </div>
       <div class="content" id="content"></div>
+      
+      <div class="chapter-end-nav">
+        <button id="endPrevBtn" disabled>← 上一章</button>
+        <button id="endDirBtn">📑 目錄</button>
+        <button id="endNextBtn" class="primary-next" disabled>下一章 →</button>
+      </div>
     </article>
 
     <div class="page-nav" id="desktopPageNav">
@@ -817,8 +839,9 @@ async function renderChapter(restoreParagraph = false) {
 
   const isFirst = currentChapter === 0;
   const isLast = currentChapter === currentChapters.length - 1;
-  $('prevBtn').disabled = $('mPrevBtn').disabled = isFirst;
-  $('nextBtn').disabled = $('mNextBtn').disabled = isLast;
+  $('prevBtn').disabled = $('mPrevBtn').disabled = $('endPrevBtn').disabled = isFirst;
+  $('nextBtn').disabled = $('mNextBtn').disabled = $('endNextBtn').disabled = isLast;
+  $('endNextBtn').textContent = isLast ? '已讀完本章' : '下一章 →';
 
   if (!restoreParagraph) currentPara = 0;
   const totalParas = content.children.length;
@@ -860,9 +883,19 @@ async function persistReadingState(totalParas) {
 
 window.addEventListener('scroll', () => {
   const curY = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight;
+  const winHeight = window.innerHeight;
+  const isAtBottom = (curY + winHeight) >= (docHeight - 120);
+
   if (isMobile() && currentBook && !isRestoringScroll) {
-    if (curY > lastScrollY + 25 && curY > 120 && uiVisible) setMobileUI(false);
-    else if (curY < lastScrollY - 35 && !uiVisible) setMobileUI(true);
+    // 滑到頁面最下方時，自動彈出工具列
+    if (isAtBottom) {
+      if (!uiVisible) setMobileUI(true);
+    } else if (curY > lastScrollY + 25 && curY > 120 && uiVisible) {
+      setMobileUI(false);
+    } else if (curY < lastScrollY - 35 && !uiVisible) {
+      setMobileUI(true);
+    }
   }
   lastScrollY = curY;
 
@@ -893,6 +926,7 @@ function setMobileUI(show) {
 
 $('readingArea').addEventListener('click', e => {
   if (!isMobile() || !currentBook) return;
+  if (e.target.closest('button')) return; // 點擊文末按鈕時不觸發翻頁與隱藏
   const sel = window.getSelection();
   if (sel && sel.toString().length > 0) return;
 
@@ -910,8 +944,8 @@ async function step(n) {
   currentPara = 0;
   await renderChapter(false);
 }
-$('prevBtn').onclick = $('mPrevBtn').onclick = () => step(-1);
-$('nextBtn').onclick = $('mNextBtn').onclick = () => step(1);
+$('prevBtn').onclick = $('mPrevBtn').onclick = $('endPrevBtn').onclick = () => step(-1);
+$('nextBtn').onclick = $('mNextBtn').onclick = $('endNextBtn').onclick = () => step(1);
 $('filter').onchange = renderLibrary;
 $('bookSearch').oninput = renderLibrary;
 $('brandHomeBtn').onclick = $('desktopHomeBtn').onclick = switchToHomeView;
@@ -1013,7 +1047,7 @@ function renderChapterDrawerList(keyword) {
   else list.append(frag);
 }
 
-$('chapterListBtn').onclick = $('mDirBtn').onclick = openDrawer;
+$('chapterListBtn').onclick = $('mDirBtn').onclick = $('endDirBtn').onclick = openDrawer;
 $('mobileTopLibBtn').onclick = $('mLibBtn').onclick = openMobileLibrary;
 $('mSetBtn').onclick = openMobileSettings;
 $('closeLibBtn').onclick = $('closeDrawerBtn').onclick = $('globalBackdrop').onclick = closeAllModals;
