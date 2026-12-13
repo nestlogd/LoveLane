@@ -89,5 +89,12 @@
     "file": "novels/提燈看刺刀-淮上",
     "cover": "https://raw.githubusercontent.com/nestlogd/LoveLane/refs/heads/main/covers/%E6%8F%90%E7%87%88%E7%9C%8B%E5%88%BA%E5%88%80.webp",
     "tag": ["虐戀情深", "豪門世家"]
+  },
+  {
+    "id": "book-014",
+    "title": "養父-水千丞",
+    "file": "novels/養父-水千丞",
+    "cover": "hhttps://raw.githubusercontent.com/nestlogd/LoveLane/refs/heads/main/covers/%E9%A4%8A%E7%88%B6.jpg",
+    "tag": ["年下強強", "偽父子", "雇傭兵"]
   }
 ]
