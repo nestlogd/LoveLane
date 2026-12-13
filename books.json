@@ -117,5 +117,12 @@
     "file": "novels/過門-priest",
     "cover": "https://raw.githubusercontent.com/nestlogd/LoveLane/refs/heads/main/covers/%E9%81%8E%E9%96%80.jpg",
     "tag": ["歡喜冤家", "校園竹馬"]
+  },
+  {
+    "id": "book-018",
+    "title": "颱風眼-潭石",
+    "file": "novels/颱風眼-潭石",
+    "cover": "https://raw.githubusercontent.com/nestlogd/LoveLane/refs/heads/main/covers/%E9%A2%B1%E9%A2%A8%E7%9C%BC.jpg",
+    "tag": ["娛樂圈", "互攻"]
   }
 ]
