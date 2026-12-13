@@ -43,7 +43,6 @@ header{
 .brand small{font-weight:400;color:var(--muted);letter-spacing:0;font-size:12px}
 .header-right{display:flex;gap:8px;align-items:center}
 
-/* Excel 模式專屬模擬工具列（平時隱藏） */
 .excel-ribbon{display:none}
 .excel-col-bar{display:none}
 
@@ -52,7 +51,9 @@ header{
 
 .sidebar{padding:16px;height:calc(100dvh - 96px);position:sticky;top:76px;display:flex;flex-direction:column}
 .sidebar-mobile-header{display:none}
-.section-title{display:flex;align-items:center;justify-content:space-between;font-weight:700;margin:2px 0 10px;font-size:15px}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:700;margin:2px 0 8px;font-size:15px}
+.filter-controls{display:flex;gap:6px;align-items:center}
+.filter-controls select{font-size:12px;padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text)}
 .search-box{margin-bottom:10px}
 .search-box input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font-size:13px}
 .loading-bar{font-size:12px;color:var(--accent);text-align:center;margin-bottom:8px;font-weight:600;display:none}
@@ -65,6 +66,7 @@ header{
 .book-cover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .book-main{min-width:0;flex:1;cursor:pointer}
 .book-name{font-weight:650;font-size:14px;overflow-wrap:anywhere;line-height:1.35}
+.book-author{font-size:11px;color:var(--accent);margin-top:2px;font-weight:600}
 .book-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .book-tag{display:inline-block;font-size:10px;padding:1px 6px;border-radius:4px;background:var(--hover);color:var(--accent);border:1px solid var(--line)}
 .book-meta{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4}
@@ -150,9 +152,6 @@ header{
 .toast{position:fixed;top:calc(68px + var(--safe-top));left:50%;transform:translateX(-50%);background:#493b3d;color:#fff;padding:9px 18px;border-radius:20px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:50;box-shadow:0 4px 14px rgba(0,0,0,.18);white-space:nowrap}
 .toast.show{opacity:1}
 
-/* =========================================================================
-   EXCEL 摸魚偽裝模式（上班偷看專用試算表外觀）
-   ========================================================================= */
 body.theme-excel header{
   background:#217346;
   color:#ffffff;
@@ -205,7 +204,8 @@ body.theme-excel .book-tag{border-radius:2px;background:#e8f3ec;color:#217346;bo
 body.theme-excel .reader-top{padding:8px 16px;border-radius:0;background:#f3f2f1;border-bottom:1px solid #d2d0ce}
 body.theme-excel .desktop-controls select,
 body.theme-excel .desktop-controls button,
-body.theme-excel .search-box input{border-radius:2px}
+body.theme-excel .search-box input,
+body.theme-excel .filter-controls select{border-radius:2px}
 
 body.theme-excel .excel-col-bar{
   display:grid;grid-template-columns:42px 1fr 80px;
@@ -392,7 +392,6 @@ body.theme-excel .end-chapter-btns button.primary-next{background:#217346;border
   </div>
 </header>
 
-<!-- Excel 摸魚偽裝工具列 -->
 <div class="excel-ribbon" id="excelRibbon">
   <div class="excel-tabs">
     <span>檔案</span>
@@ -419,13 +418,20 @@ body.theme-excel .end-chapter-btns button.primary-next{background:#217346;border
     </div>
     <div class="section-title">
       <span>全部書單 <small id="bookCount" style="font-weight:400;color:var(--muted)">(0)</small></span>
-      <select id="filter" style="font-size:12px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text)">
-        <option value="all">全部小說</option>
-        <option value="fav">我的收藏</option>
-      </select>
+      <div class="filter-controls">
+        <select id="sortBy" title="排序方式">
+          <option value="author">依作者排序</option>
+          <option value="order">上架順序</option>
+          <option value="recent">最近閱讀</option>
+        </select>
+        <select id="filter" title="篩選條件">
+          <option value="all">全部小說</option>
+          <option value="fav">我的收藏</option>
+        </select>
+      </div>
     </div>
     <div class="search-box">
-      <input type="text" id="bookSearch" placeholder="搜尋書名或標籤...">
+      <input type="text" id="bookSearch" placeholder="搜尋書名、作者或標籤...">
     </div>
     <div class="loading-bar" id="loadingBar">正在下載並解析小說章節...</div>
     <div class="book-list" id="bookList"><div class="empty">正在載入共享書櫃...</div></div>
@@ -576,6 +582,25 @@ function toast(msg) {
   t._timer = setTimeout(() => t.classList.remove('show'), 2500);
 }
 
+/* 從「書名-作者」格式的檔名或書名中萃取出作者與純書名 */
+function parseTitleAndAuthor(rawTitle, filePath = '') {
+  const cleanFile = filePath.split('/').pop().replace(/\.(txt|docx)$/i, '').trim();
+  const source = cleanFile || rawTitle || '';
+  const match = source.match(/^(.+?)\s*[-－–—]\s*([^-－–—]+)$/);
+  if (match) {
+    const parsedTitle = match[1].trim();
+    const parsedAuthor = match[2].trim();
+    return {
+      title: rawTitle || parsedTitle,
+      author: parsedAuthor || '未標示作者'
+    };
+  }
+  return {
+    title: rawTitle || cleanFile || '未命名小說',
+    author: '未標示作者'
+  };
+}
+
 function updateBrandHeader() {
   if (currentTheme === 'excel') {
     $('brandMainText').textContent = '業務進度彙整表_2026Q4.xlsx';
@@ -689,29 +714,39 @@ async function loadCatalog() {
     const res = await fetch(`books.json?t=${Date.now()}`);
     if (res.ok) {
       const list = await res.json();
-      sharedBooks = list.map((b, idx) => ({
-        id: b.id || `shared-${idx}`,
-        title: b.title || '未命名小說',
-        file: b.file,
-        cover: b.cover || '',
-        tags: Array.isArray(b.tag) ? b.tag : (b.tag ? [b.tag] : ['共享書單']),
-        isLocal: false
-      }));
+      sharedBooks = list.map((b, idx) => {
+        const parsed = parseTitleAndAuthor(b.title || '', b.file || '');
+        return {
+          id: b.id || `shared-${idx}`,
+          title: parsed.title,
+          author: b.author || parsed.author,
+          file: b.file,
+          cover: b.cover || '',
+          tags: Array.isArray(b.tag) ? b.tag : (b.tag ? [b.tag] : ['共享書單']),
+          isLocal: false,
+          orderIndex: idx
+        };
+      });
     }
   } catch (e) {
     console.warn('尚未建立 books.json 或讀取失敗。');
   }
 
   const localBooks = await getAllFromStore(STORE_LOCAL);
-  const formattedLocal = localBooks.map(b => ({
-    id: b.id,
-    title: b.title,
-    cover: b.cover || '',
-    tags: ['本機匯入'],
-    isLocal: true,
-    rawText: b.rawText || '',
-    chapters: b.chapters || []
-  }));
+  const formattedLocal = localBooks.map((b, idx) => {
+    const parsed = parseTitleAndAuthor(b.title || '', '');
+    return {
+      id: b.id,
+      title: parsed.title,
+      author: parsed.author,
+      cover: b.cover || '',
+      tags: ['本機匯入'],
+      isLocal: true,
+      rawText: b.rawText || '',
+      chapters: b.chapters || [],
+      orderIndex: sharedBooks.length + idx
+    };
+  });
 
   catalog = [...sharedBooks, ...formattedLocal];
   renderLibrary();
@@ -806,16 +841,44 @@ async function makeChaptersAsync(raw, onProgress) {
   return chapters;
 }
 
+function getSortedCatalog() {
+  const sortMode = $('sortBy').value;
+  const copy = [...catalog];
+
+  if (sortMode === 'author') {
+    copy.sort((a, b) => {
+      const aUnknown = a.author === '未標示作者';
+      const bUnknown = b.author === '未標示作者';
+      if (aUnknown && !bUnknown) return 1;
+      if (!aUnknown && bUnknown) return -1;
+      const authorCmp = a.author.localeCompare(b.author, 'zh-Hant');
+      if (authorCmp !== 0) return authorCmp;
+      return a.title.localeCompare(b.title, 'zh-Hant');
+    });
+  } else if (sortMode === 'recent') {
+    copy.sort((a, b) => {
+      const tA = getUserState(a.id).updated || 0;
+      const tB = getUserState(b.id).updated || 0;
+      if (tB !== tA) return tB - tA;
+      return a.orderIndex - b.orderIndex;
+    });
+  } else {
+    copy.sort((a, b) => a.orderIndex - b.orderIndex);
+  }
+
+  return copy;
+}
+
 function renderLibrary() {
   const list = $('bookList');
   const homeGrid = $('homeGrid');
   const filter = $('filter').value;
   const kw = $('bookSearch').value.trim().toLowerCase();
 
-  const shown = catalog.filter(b => {
+  const shown = getSortedCatalog().filter(b => {
     const st = getUserState(b.id);
     if (filter === 'fav' && !st.favorite) return false;
-    if (kw && !b.title.toLowerCase().includes(kw) && !b.tags.some(t => t.toLowerCase().includes(kw))) return false;
+    if (kw && !b.title.toLowerCase().includes(kw) && !b.author.toLowerCase().includes(kw) && !b.tags.some(t => t.toLowerCase().includes(kw))) return false;
     return true;
   });
 
@@ -864,6 +927,10 @@ function renderLibrary() {
     name.className = 'book-name';
     name.textContent = b.title;
 
+    const authorEl = document.createElement('div');
+    authorEl.className = 'book-author';
+    authorEl.textContent = `作者：${b.author}`;
+
     const tagsWrap = document.createElement('div');
     tagsWrap.className = 'book-tags';
     b.tags.forEach(t => {
@@ -883,7 +950,7 @@ function renderLibrary() {
     miniBar.style.width = pct + '%';
     miniBarWrap.append(miniBar);
 
-    main.append(name, tagsWrap, meta, miniBarWrap);
+    main.append(name, authorEl, tagsWrap, meta, miniBarWrap);
     main.onclick = () => openBook(b.id);
 
     const actions = document.createElement('div');
@@ -928,6 +995,7 @@ function renderLibrary() {
     cardInfo.className = 'book-main';
     cardInfo.innerHTML = `
       <div class="book-name">${b.title}</div>
+      <div class="book-author">作者：${b.author}</div>
       <div class="book-tags">${b.tags.map(t => `<span class="book-tag">${t}</span>`).join('')}</div>
       <div class="book-meta">${statusText}</div>
       <div class="book-progress-mini"><div style="width:${pct}%"></div></div>
@@ -1145,7 +1213,7 @@ async function step(n) {
 }
 $('mPrevBtn').onclick = $('endPrevBtn').onclick = () => step(-1);
 $('mNextBtn').onclick = $('endNextBtn').onclick = () => step(1);
-$('filter').onchange = renderLibrary;
+$('sortBy').onchange = $('filter').onchange = renderLibrary;
 $('bookSearch').oninput = renderLibrary;
 $('brandHomeBtn').onclick = $('desktopHomeBtn').onclick = switchToHomeView;
 
