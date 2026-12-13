@@ -94,31 +94,38 @@ header{
 .home-card:hover{border-color:var(--accent);background:var(--hover);transform:translateY(-1px)}
 .home-card .book-cover{width:54px;height:74px;font-size:13px}
 
-.reading-area{max-width:740px;width:100%;margin:0 auto;padding:28px clamp(18px,5vw,54px) 48px;flex:1;position:relative;display:none}
+.reading-area{max-width:740px;width:100%;margin:0 auto;padding:28px clamp(18px,5vw,54px) 40px;flex:1;position:relative;display:none}
 .chapter-heading{text-align:center;margin:4px 0 28px;padding-bottom:16px;border-bottom:1px dashed var(--line)}
 .chapter-heading h1{font-size:22px;line-height:1.45;margin:0 0 8px}
 .chapter-heading span{font-size:12px;color:var(--muted)}
 .content{font-size:var(--reader-size);line-height:2.05;letter-spacing:.035em;overflow-wrap:anywhere;word-break:break-word;user-select:text}
 .content p{margin:0 0 1.15em;text-indent:2em;scroll-margin-top:80px}
 
-/* 章節文末快捷切換區 */
-.chapter-end-nav{
-  margin-top:36px;padding-top:22px;border-top:1px dashed var(--line);
-  display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;
+/* 章節文末整合控制台（取代原本重複的頁尾與浮動列衝突） */
+.chapter-end-dock{
+  margin-top:44px;padding:22px 16px;
+  background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 4px 18px rgba(0,0,0,.03);
 }
-.chapter-end-nav button{
+.end-progress-label{
+  text-align:center;font-size:12px;color:var(--muted);margin-bottom:14px;
+}
+.end-chapter-btns{
+  display:grid;grid-template-columns:1fr 1.3fr;gap:10px;
+}
+.end-chapter-btns button{
   padding:12px 14px;font-size:14px;font-weight:650;border-radius:12px;
-  background:var(--panel);border:1px solid var(--line);
+  background:var(--bg);border:1px solid var(--line);
 }
-.chapter-end-nav button.primary-next{
+.end-chapter-btns button.primary-next{
   background:var(--accent);color:#fff;border-color:var(--accent);
 }
-.chapter-end-nav button.primary-next:disabled{
-  background:var(--panel);color:var(--text);border-color:var(--line);
+.end-chapter-btns button.primary-next:disabled{
+  background:var(--bg);color:var(--muted);border-color:var(--line);
 }
-
-.page-nav{display:none;justify-content:space-between;align-items:center;gap:10px;padding:16px 20px;border-top:1px solid var(--line);background:var(--panel)}
-.page-info{font-size:12px;color:var(--muted)}
+.end-quick-tools{
+  display:none;
+}
 
 .mobile-bottom-bar{display:none}
 .mobile-settings-sheet{display:none}
@@ -144,7 +151,7 @@ header{
 
 @media(max-width:820px){
   .mobile-only{display:inline-flex}
-  .desktop-controls,.reader-top,.page-nav{display:none !important}
+  .desktop-controls,.reader-top{display:none !important}
 
   header{position:fixed;top:0;left:0;right:0;box-shadow:0 2px 10px rgba(0,0,0,.04)}
   header.ui-hidden{transform:translateY(-100%)}
@@ -162,7 +169,7 @@ header{
   body.reading-mode .app{display:block;margin:0;padding:0;max-width:100%}
   body.reading-mode .reader{border:0;border-radius:0;min-height:100dvh;background:transparent}
   body.reading-mode .reading-area{
-    padding:calc(68px + var(--safe-top)) 20px calc(120px + var(--safe-bottom));
+    padding:calc(68px + var(--safe-top)) 20px calc(36px + var(--safe-bottom));
     min-height:100dvh;
   }
   body.reading-mode .sidebar{
@@ -183,6 +190,19 @@ header{
   .chapter-heading{margin:0 0 24px;padding-bottom:14px}
   .chapter-heading h1{font-size:21px}
   .content{line-height:1.95;letter-spacing:.03em}
+
+  /* 手機版文末整合工具列（包含書庫/目錄/設定，滑到底部時自然取代懸浮工具列） */
+  .end-quick-tools{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
+    margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);
+  }
+  .end-quick-tools button{
+    border:0;background:transparent;padding:6px 4px;
+    display:flex;flex-direction:column;align-items:center;gap:3px;
+    font-size:11px;color:var(--text);border-radius:8px;
+  }
+  .end-quick-tools button span.ico{font-size:16px;line-height:1.1}
+  .end-quick-tools button:active{background:var(--hover)}
 
   body.reading-mode .mobile-bottom-bar{
     display:flex;flex-direction:column;
@@ -318,22 +338,25 @@ header{
         <span id="chapterNumber"></span>
       </div>
       <div class="content" id="content"></div>
-      
-      <div class="chapter-end-nav">
-        <button id="endPrevBtn" disabled>← 上一章</button>
-        <button id="endDirBtn">📑 目錄</button>
-        <button id="endNextBtn" class="primary-next" disabled>下一章 →</button>
+
+      <!-- 單一整合文末控制台 -->
+      <div class="chapter-end-dock" id="chapterEndDock">
+        <div class="end-progress-label" id="endProgressText">第 1 / 1 章 · 全書進度 0.0%</div>
+        <div class="end-chapter-btns">
+          <button id="endPrevBtn" disabled>← 上一章</button>
+          <button id="endNextBtn" class="primary-next" disabled>下一章 →</button>
+        </div>
+        <div class="end-quick-tools">
+          <button id="endLibBtn"><span class="ico">📚</span><span>書庫</span></button>
+          <button id="endDirBtn"><span class="ico">📑</span><span>目錄</span></button>
+          <button id="endSetBtn"><span class="ico">Aa</span><span>閱讀設定</span></button>
+        </div>
       </div>
     </article>
-
-    <div class="page-nav" id="desktopPageNav">
-      <button id="prevBtn" disabled>← 上一章</button>
-      <span class="page-info" id="bottomProgress">0%</span>
-      <button id="nextBtn" disabled>下一章 →</button>
-    </div>
   </main>
 </div>
 
+<!-- 閱讀中途輕點喚出的懸浮工具列 -->
 <nav class="mobile-bottom-bar" id="mobileBottomBar">
   <div class="mobile-chapter-row">
     <button id="mPrevBtn" disabled>← 上一章</button>
@@ -417,7 +440,6 @@ function switchToHomeView() {
   $('progressBar').style.width = '0%';
   $('homeWelcome').style.display = 'block';
   $('readingArea').style.display = 'none';
-  $('desktopPageNav').style.display = 'none';
   $('desktopHomeBtn').style.display = 'none';
   $('chapterListBtn').disabled = true;
 
@@ -430,7 +452,6 @@ function switchToReadingView() {
   document.body.classList.add('reading-mode');
   $('homeWelcome').style.display = 'none';
   $('readingArea').style.display = 'block';
-  $('desktopPageNav').style.display = 'flex';
   $('desktopHomeBtn').style.display = 'inline-block';
   $('chapterListBtn').disabled = false;
 }
@@ -839,8 +860,8 @@ async function renderChapter(restoreParagraph = false) {
 
   const isFirst = currentChapter === 0;
   const isLast = currentChapter === currentChapters.length - 1;
-  $('prevBtn').disabled = $('mPrevBtn').disabled = $('endPrevBtn').disabled = isFirst;
-  $('nextBtn').disabled = $('mNextBtn').disabled = $('endNextBtn').disabled = isLast;
+  $('mPrevBtn').disabled = $('endPrevBtn').disabled = isFirst;
+  $('mNextBtn').disabled = $('endNextBtn').disabled = isLast;
   $('endNextBtn').textContent = isLast ? '已讀完本章' : '下一章 →';
 
   if (!restoreParagraph) currentPara = 0;
@@ -864,8 +885,8 @@ function updateProgressUI(totalParas) {
   if (!currentBook) return;
   const pct = calcBookPercent(currentChapters.length, currentChapter, currentPara, totalParas);
   $('progressBar').style.width = pct + '%';
-  $('bottomProgress').textContent = `全書進度 ${pct}%`;
   $('mBottomProgress').textContent = `第 ${currentChapter + 1}/${currentChapters.length} 章 (${pct}%)`;
+  $('endProgressText').textContent = `第 ${currentChapter + 1} / ${currentChapters.length} 章 · 全書進度 ${pct}%`;
   $('chapterMeta').textContent = `共 ${currentChapters.length} 章 · 總進度 ${pct}%`;
 }
 
@@ -881,16 +902,21 @@ async function persistReadingState(totalParas) {
   renderLibrary();
 }
 
+/* 檢查文末控制台是否已經出現在畫面中，避免懸浮工具列重複疊加 */
+function isEndDockVisible() {
+  const dock = $('chapterEndDock');
+  if (!dock) return false;
+  const rect = dock.getBoundingClientRect();
+  return rect.top < window.innerHeight - 20;
+}
+
 window.addEventListener('scroll', () => {
   const curY = window.scrollY;
-  const docHeight = document.documentElement.scrollHeight;
-  const winHeight = window.innerHeight;
-  const isAtBottom = (curY + winHeight) >= (docHeight - 120);
 
   if (isMobile() && currentBook && !isRestoringScroll) {
-    // 滑到頁面最下方時，自動彈出工具列
-    if (isAtBottom) {
-      if (!uiVisible) setMobileUI(true);
+    // 若已經看到文末控制台，自動收起懸浮底部工具列，避免畫面出現兩排「下一章」
+    if (isEndDockVisible()) {
+      if (uiVisible) setMobileUI(false);
     } else if (curY > lastScrollY + 25 && curY > 120 && uiVisible) {
       setMobileUI(false);
     } else if (curY < lastScrollY - 35 && !uiVisible) {
@@ -926,14 +952,21 @@ function setMobileUI(show) {
 
 $('readingArea').addEventListener('click', e => {
   if (!isMobile() || !currentBook) return;
-  if (e.target.closest('button')) return; // 點擊文末按鈕時不觸發翻頁與隱藏
+  if (e.target.closest('button') || e.target.closest('.chapter-end-dock')) return;
   const sel = window.getSelection();
   if (sel && sel.toString().length > 0) return;
 
   const x = e.clientX, w = window.innerWidth, stepH = window.innerHeight * 0.78;
   if (x < w * 0.28) window.scrollBy({ top: -stepH, behavior: 'smooth' });
   else if (x > w * 0.72) window.scrollBy({ top: stepH, behavior: 'smooth' });
-  else setMobileUI(!uiVisible);
+  else {
+    // 若已在文末看到整合控制台，輕點只切換頂部標題列，不重複彈出底部浮動列
+    if (isEndDockVisible()) {
+      $('topHeader').classList.toggle('ui-hidden');
+    } else {
+      setMobileUI(!uiVisible);
+    }
+  }
 });
 
 async function step(n) {
@@ -944,8 +977,8 @@ async function step(n) {
   currentPara = 0;
   await renderChapter(false);
 }
-$('prevBtn').onclick = $('mPrevBtn').onclick = $('endPrevBtn').onclick = () => step(-1);
-$('nextBtn').onclick = $('mNextBtn').onclick = $('endNextBtn').onclick = () => step(1);
+$('mPrevBtn').onclick = $('endPrevBtn').onclick = () => step(-1);
+$('mNextBtn').onclick = $('endNextBtn').onclick = () => step(1);
 $('filter').onchange = renderLibrary;
 $('bookSearch').oninput = renderLibrary;
 $('brandHomeBtn').onclick = $('desktopHomeBtn').onclick = switchToHomeView;
@@ -1048,8 +1081,8 @@ function renderChapterDrawerList(keyword) {
 }
 
 $('chapterListBtn').onclick = $('mDirBtn').onclick = $('endDirBtn').onclick = openDrawer;
-$('mobileTopLibBtn').onclick = $('mLibBtn').onclick = openMobileLibrary;
-$('mSetBtn').onclick = openMobileSettings;
+$('mobileTopLibBtn').onclick = $('mLibBtn').onclick = $('endLibBtn').onclick = openMobileLibrary;
+$('mSetBtn').onclick = $('endSetBtn').onclick = openMobileSettings;
 $('closeLibBtn').onclick = $('closeDrawerBtn').onclick = $('globalBackdrop').onclick = closeAllModals;
 $('chapterSearch').oninput = e => renderChapterDrawerList(e.target.value);
 
