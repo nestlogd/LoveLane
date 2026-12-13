@@ -103,5 +103,12 @@
     "file": "novels/誰把誰當真-水千丞",
     "cover": "https://raw.githubusercontent.com/nestlogd/LoveLane/refs/heads/main/covers/%E8%AA%B0%E6%8A%8A%E8%AA%B0%E7%95%B6%E7%9C%9F.jpg",
     "tag": ["都市狗血", "追妻火葬場"]
+  },
+  {
+    "id": "book-016",
+    "title": "交易淪陷-在下小神J",
+    "file": "novels/交易淪陷-在下小神J",
+    "cover": "https://raw.githubusercontent.com/nestlogd/LoveLane/refs/heads/main/covers/%E4%BA%A4%E6%98%93%E6%B7%AA%E9%99%B7.jpg",
+    "tag": ["現代年下", "直掰彎"]
   }
 ]
