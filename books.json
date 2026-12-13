@@ -110,5 +110,12 @@
     "file": "novels/交易淪陷-在下小神J",
     "cover": "https://raw.githubusercontent.com/nestlogd/LoveLane/refs/heads/main/covers/%E4%BA%A4%E6%98%93%E6%B7%AA%E9%99%B7.jpg",
     "tag": ["現代年下", "直掰彎"]
+  },
+  {
+    "id": "book-017",
+    "title": "過門-priest",
+    "file": "novels/過門-priest",
+    "cover": "https://raw.githubusercontent.com/nestlogd/LoveLane/refs/heads/main/covers/%E9%81%8E%E9%96%80.jpg",
+    "tag": ["歡喜冤家", "校園竹馬"]
   }
 ]
