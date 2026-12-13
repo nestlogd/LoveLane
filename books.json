@@ -82,5 +82,12 @@
     "file": "novels/跨界演員-北南",
     "cover": "https://github.com/nestlogd/LoveLane/blob/main/covers/%E8%B7%A8%E7%95%8C%E6%BC%94%E5%93%A1.jpg?raw=true",
     "tag": ["年下", "娛樂圈"]
+  },
+  {
+    "id": "book-013",
+    "title": "提燈看刺刀-淮上",
+    "file": "novels/提燈看刺刀-淮上",
+    "cover": "https://raw.githubusercontent.com/nestlogd/LoveLane/refs/heads/main/covers/%E6%8F%90%E7%87%88%E7%9C%8B%E5%88%BA%E5%88%80.webp",
+    "tag": ["虐戀情深", "豪門世家"]
   }
 ]
