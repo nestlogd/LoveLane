@@ -2,9 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, 
-
-maximum-scale=5, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f8eeee">
@@ -23,26 +21,14 @@ maximum-scale=5, viewport-fit=cover">
   --safe-bottom:env(safe-area-inset-bottom, 0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-
-
-family:system-ui,-apple-system,"Noto Sans TC","PingFang TC",sans-
-
-serif;overflow-x:hidden;transition:background .2s,color .2s}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans TC","PingFang TC",sans-serif;overflow-x:hidden;transition:background .2s,color .2s}
 button,input,select{font:inherit}
-button{cursor:pointer;border:1px solid var(--line);background:var(--
-
-panel);color:var(--text);border-radius:10px;padding:8px 12px;transition:.15s}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:8px 12px;transition:.15s}
 button:active{transform:scale(.97)}
 button:disabled{opacity:.4;cursor:not-allowed;transform:none}
 
-.progress-wrap
-
-{position:fixed;top:0;left:0;right:0;height:3px;background:transparent;z-
-
-index:40;pointer-events:none}
-.progress-bar{height:100%;background:var(--accent);width:0;transition:width 
-
-.15s}
+.progress-wrap{position:fixed;top:0;left:0;right:0;height:3px;background:transparent;z-index:40;pointer-events:none}
+.progress-bar{height:100%;background:var(--accent);width:0;transition:width .15s}
 
 header{
   height:calc(56px + var(--safe-top));
@@ -53,156 +39,70 @@ header{
   position:sticky;top:0;z-index:20;
   transition:transform .25s ease;
 }
-.brand{font-weight:750;letter-spacing:1.5px;font-size:17px;display:flex;align-
-
-items:baseline;gap:6px;cursor:pointer}
-.brand small{font-weight:400;color:var(--muted);letter-spacing:0;font-
-
-size:12px}
+.brand{font-weight:750;letter-spacing:1.5px;font-size:17px;display:flex;align-items:baseline;gap:6px;cursor:pointer}
+.brand small{font-weight:400;color:var(--muted);letter-spacing:0;font-size:12px}
 .header-right{display:flex;gap:8px;align-items:center}
 
 /* Excel 模式專屬模擬工具列（平時隱藏） */
 .excel-ribbon{display:none}
 .excel-col-bar{display:none}
 
-.app{max-width:1180px;margin:20px auto;padding:0 16px;display:grid;grid-
+.app{max-width:1180px;margin:20px auto;padding:0 16px;display:grid;grid-template-columns:320px minmax(0,1fr);gap:20px}
+.panel,.reader{background:var(--panel);border:1px solid var(--line);border-radius:16px}
 
-template-columns:320px minmax(0,1fr);gap:20px}
-.panel,.reader{background:var(--panel);border:1px solid var(--line);border-
-
-radius:16px}
-
-.sidebar{padding:16px;height:calc(100dvh - 
-
-96px);position:sticky;top:76px;display:flex;flex-direction:column}
+.sidebar{padding:16px;height:calc(100dvh - 96px);position:sticky;top:76px;display:flex;flex-direction:column}
 .sidebar-mobile-header{display:none}
-.section-title{display:flex;align-items:center;justify-content:space-
-
-between;font-weight:700;margin:2px 0 10px;font-size:15px}
+.section-title{display:flex;align-items:center;justify-content:space-between;font-weight:700;margin:2px 0 10px;font-size:15px}
 .search-box{margin-bottom:10px}
-.search-box input{width:100%;padding:9px 12px;border:1px solid var(--
+.search-box input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font-size:13px}
+.loading-bar{font-size:12px;color:var(--accent);text-align:center;margin-bottom:8px;font-weight:600;display:none}
 
-line);border-radius:10px;background:var(--bg);color:var(--text);font-
-
-size:13px}
-.loading-bar{font-size:12px;color:var(--accent);text-align:center;margin-
-
-bottom:8px;font-weight:600;display:none}
-
-.book-list{display:grid;gap:10px;overflow-y:auto;padding-right:2px;flex:1;-
-
-webkit-overflow-scrolling:touch;align-content:start}
-.book-item{padding:11px;border:1px solid var(--line);border-
-
-radius:12px;display:flex;gap:12px;align-
-
-items:center;transition:.15s;background:var(--panel)}
+.book-list{display:grid;gap:10px;overflow-y:auto;padding-right:2px;flex:1;-webkit-overflow-scrolling:touch;align-content:start}
+.book-item{padding:11px;border:1px solid var(--line);border-radius:12px;display:flex;gap:12px;align-items:center;transition:.15s;background:var(--panel)}
 .book-item:hover{border-color:var(--accent)}
 .book-item.active{border-color:var(--accent);background:var(--hover)}
-.book-cover{width:48px;height:66px;border-radius:6px;background:var(--
-
-accent);color:#fff;display:flex;align-items:center;justify-content:center;font-
-
-size:12px;font-weight:700;text-align:center;padding:4px;flex-
-
-shrink:0;overflow:hidden;position:relative;box-shadow:0 2px 5px rgba
-
-(0,0,0,.1)}
-.book-cover img{width:100%;height:100%;object-
-
-fit:cover;position:absolute;inset:0}
+.book-cover{width:48px;height:66px;border-radius:6px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;text-align:center;padding:4px;flex-shrink:0;overflow:hidden;position:relative;box-shadow:0 2px 5px rgba(0,0,0,.1)}
+.book-cover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
 .book-main{min-width:0;flex:1;cursor:pointer}
-.book-name{font-weight:650;font-size:14px;overflow-wrap:anywhere;line-
-
-height:1.35}
+.book-name{font-weight:650;font-size:14px;overflow-wrap:anywhere;line-height:1.35}
 .book-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
-.book-tag{display:inline-block;font-size:10px;padding:1px 6px;border-
-
-radius:4px;background:var(--hover);color:var(--accent);border:1px solid var
-
-(--line)}
-.book-meta{font-size:11px;color:var(--muted);margin-top:4px;line-
-
-height:1.4}
-.book-progress-mini{height:3px;background:var(--line);border-
-
-radius:2px;margin-top:6px;overflow:hidden}
+.book-tag{display:inline-block;font-size:10px;padding:1px 6px;border-radius:4px;background:var(--hover);color:var(--accent);border:1px solid var(--line)}
+.book-meta{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4}
+.book-progress-mini{height:3px;background:var(--line);border-radius:2px;margin-top:6px;overflow:hidden}
 .book-progress-mini div{height:100%;background:var(--accent)}
 .book-actions{display:flex;flex-direction:column;gap:4px}
-.icon-btn{padding:6px 8px;border:0;background:transparent;font-
+.icon-btn{padding:6px 8px;border:0;background:transparent;font-size:16px;color:var(--muted)}
+.empty{color:var(--muted);font-size:13px;text-align:center;padding:24px 8px;line-height:1.6}
 
-size:16px;color:var(--muted)}
-.empty{color:var(--muted);font-size:13px;text-align:center;padding:24px 
-
-8px;line-height:1.6}
-
-.local-import-wrap{margin-top:12px;padding-top:10px;border-top:1px 
-
-dashed var(--line)}
-.upload-mini{display:block;text-align:center;border:1px dashed var(--
-
-line);padding:9px;border-radius:10px;color:var(--
-
-muted);cursor:pointer;font-size:12px;transition:.15s}
-.upload-mini:hover{border-color:var(--accent);color:var(--
-
-accent);background:var(--hover)}
+.local-import-wrap{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.upload-mini{display:block;text-align:center;border:1px dashed var(--line);padding:9px;border-radius:10px;color:var(--muted);cursor:pointer;font-size:12px;transition:.15s}
+.upload-mini:hover{border-color:var(--accent);color:var(--accent);background:var(--hover)}
 .upload-mini input{display:none}
 
-.reader{min-height:calc(100dvh - 96px);display:flex;flex-
-
-direction:column;overflow:hidden}
-.reader-top{padding:14px 20px;border-bottom:1px solid var(--
-
-line);display:flex;gap:10px;justify-content:space-between;align-
-
-items:center;flex-wrap:wrap;background:var(--panel)}
-.reader-title{font-weight:700;font-size:16px}.reader-sub{font-
-
-size:12px;color:var(--muted);margin-top:3px}
+.reader{min-height:calc(100dvh - 96px);display:flex;flex-direction:column;overflow:hidden}
+.reader-top{padding:14px 20px;border-bottom:1px solid var(--line);display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;background:var(--panel)}
+.reader-title{font-weight:700;font-size:16px}.reader-sub{font-size:12px;color:var(--muted);margin-top:3px}
 .desktop-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .desktop-controls label{font-size:12px;color:var(--muted)}
-.desktop-controls select{border:1px solid var(--line);border-
+.desktop-controls select{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--panel);color:var(--text);font-size:13px}
 
-radius:8px;padding:6px 8px;background:var(--panel);color:var(--text);font-
-
-size:13px}
-
-.home-welcome{max-width:760px;width:100%;margin:0 auto;padding:32px 
-
-clamp(18px,5vw,48px) 50px;flex:1}
-.home-hero{text-align:center;padding:24px 16px 28px;border-bottom:1px 
-
-dashed var(--line);margin-bottom:24px}
+.home-welcome{max-width:760px;width:100%;margin:0 auto;padding:32px clamp(18px,5vw,48px) 50px;flex:1}
+.home-hero{text-align:center;padding:24px 16px 28px;border-bottom:1px dashed var(--line);margin-bottom:24px}
 .home-hero h1{font-size:24px;margin:0 0 8px;letter-spacing:1px}
 .home-hero p{font-size:13px;color:var(--muted);margin:0;line-height:1.6}
-.home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax
-
-(220px,1fr));gap:14px}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
 .home-card{
-  border:1px solid var(--line);border-
-
-radius:14px;padding:14px;background:var(--panel);
+  border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel);
   display:flex;gap:12px;align-items:center;cursor:pointer;transition:.15s;
 }
-.home-card:hover{border-color:var(--accent);background:var(--
-
-hover);transform:translateY(-1px)}
+.home-card:hover{border-color:var(--accent);background:var(--hover);transform:translateY(-1px)}
 .home-card .book-cover{width:54px;height:74px;font-size:13px}
 
-.reading-area{max-width:740px;width:100%;margin:0 auto;padding:28px 
-
-clamp(18px,5vw,54px) 40px;flex:1;position:relative;display:none}
-.chapter-heading{text-align:center;margin:4px 0 28px;padding-
-
-bottom:16px;border-bottom:1px dashed var(--line)}
+.reading-area{max-width:740px;width:100%;margin:0 auto;padding:28px clamp(18px,5vw,54px) 40px;flex:1;position:relative;display:none}
+.chapter-heading{text-align:center;margin:4px 0 28px;padding-bottom:16px;border-bottom:1px dashed var(--line)}
 .chapter-heading h1{font-size:22px;line-height:1.45;margin:0 0 8px}
 .chapter-heading span{font-size:12px;color:var(--muted)}
-.content{font-size:var(--reader-size);line-height:2.05;letter-
-
-spacing:.035em;overflow-wrap:anywhere;word-break:break-word;user-
-
-select:text}
+.content{font-size:var(--reader-size);line-height:2.05;letter-spacing:.035em;overflow-wrap:anywhere;word-break:break-word;user-select:text}
 .content p{margin:0 0 1.15em;text-indent:2em;scroll-margin-top:80px}
 
 .chapter-end-dock{
@@ -232,84 +132,36 @@ select:text}
 .mobile-settings-sheet{display:none}
 .mobile-only{display:none}
 
-.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-
-
-index:30;opacity:0;pointer-events:none;transition:.2s}
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;opacity:0;pointer-events:none;transition:.2s}
 .backdrop.open{opacity:1;pointer-events:auto}
 
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min
-
-(380px,88vw);background:var(--panel);border-left:1px solid var(--line);z-
-
-index:35;transform:translateX(100%);transition:transform .25s 
-
-ease;display:flex;flex-direction:column;padding-top:var(--safe-
-
-top);padding-bottom:var(--safe-bottom)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(380px,88vw);background:var(--panel);border-left:1px solid var(--line);z-index:35;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;padding-top:var(--safe-top);padding-bottom:var(--safe-bottom)}
 .drawer.open{transform:translateX(0)}
-.drawer-header{padding:14px 16px;border-bottom:1px solid var(--
-
-line);display:flex;justify-content:space-between;align-items:center;font-
-
-weight:700}
+.drawer-header{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-weight:700}
 .drawer-search{padding:10px 14px;border-bottom:1px solid var(--line)}
-.drawer-search input{width:100%;padding:9px 12px;border:1px solid var(--
-
-line);border-radius:10px;background:var(--bg);color:var(--text);font-
-
-size:14px}
-.chapter-list{flex:1;overflow-y:auto;padding:8px;-webkit-overflow-
-
-scrolling:touch}
-.chapter-item{padding:12px 14px;border-radius:10px;font-
-
-size:14px;cursor:pointer;display:flex;justify-content:space-between;align-
-
-items:center;gap:8px}
+.drawer-search input{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font-size:14px}
+.chapter-list{flex:1;overflow-y:auto;padding:8px;-webkit-overflow-scrolling:touch}
+.chapter-item{padding:12px 14px;border-radius:10px;font-size:14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .chapter-item:active,.chapter-item:hover{background:var(--hover)}
-.chapter-item.active{background:var(--hover);color:var(--accent);font-
-
-weight:700}
-.chapter-item span{overflow:hidden;text-overflow:ellipsis;white-
-
-space:nowrap}
+.chapter-item.active{background:var(--hover);color:var(--accent);font-weight:700}
+.chapter-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chapter-item small{font-size:11px;color:var(--muted);flex-shrink:0}
 
-.toast{position:fixed;top:calc(68px + var(--safe-
-
-top));left:50%;transform:translateX(-
-
-50%);background:#493b3d;color:#fff;padding:9px 18px;border-
-
-radius:20px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-
-
-index:50;box-shadow:0 4px 14px rgba(0,0,0,.18);white-space:nowrap}
+.toast{position:fixed;top:calc(68px + var(--safe-top));left:50%;transform:translateX(-50%);background:#493b3d;color:#fff;padding:9px 18px;border-radius:20px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:50;box-shadow:0 4px 14px rgba(0,0,0,.18);white-space:nowrap}
 .toast.show{opacity:1}
 
-/* 
-
-================================================
-
-=========================
+/* =========================================================================
    EXCEL 摸魚偽裝模式（上班偷看專用試算表外觀）
-   
-
-================================================
-
-========================= */
+   ========================================================================= */
 body.theme-excel header{
   background:#217346;
   color:#ffffff;
   border-bottom:1px solid #185c37;
   height:calc(42px + var(--safe-top));
 }
-body.theme-excel .brand{font-weight:600;letter-spacing:0;font-
-
-size:14px;color:#fff}
+body.theme-excel .brand{font-weight:600;letter-spacing:0;font-size:14px;color:#fff}
 body.theme-excel .brand small{color:#d3e9dc;font-size:12px}
-body.theme-excel header button{background:#185c37;color:#fff;border-
-
-color:#2c8a57;border-radius:3px}
+body.theme-excel header button{background:#185c37;color:#fff;border-color:#2c8a57;border-radius:3px}
 
 body.theme-excel .excel-ribbon{
   display:block;
@@ -323,62 +175,34 @@ body.theme-excel .excel-ribbon{
   transition:transform .25s ease;
 }
 body.theme-excel .excel-tabs{
-  display:flex;gap:14px;padding:4px 16px;background:#fff;border-bottom:1px 
-
-solid #e1dfdd;
+  display:flex;gap:14px;padding:4px 16px;background:#fff;border-bottom:1px solid #e1dfdd;
   overflow-x:auto;white-space:nowrap;
 }
-body.theme-excel .excel-tabs span{padding:2px 
-
-4px;color:#484644;cursor:default}
-body.theme-excel .excel-tabs span.active-tab{color:#217346;font-
-
-weight:700;border-bottom:2px solid #217346}
+body.theme-excel .excel-tabs span{padding:2px 4px;color:#484644;cursor:default}
+body.theme-excel .excel-tabs span.active-tab{color:#217346;font-weight:700;border-bottom:2px solid #217346}
 body.theme-excel .excel-formula-row{
-  display:flex;align-items:center;gap:8px;padding:4px 
-
-12px;background:#f8f9fa;
+  display:flex;align-items:center;gap:8px;padding:4px 12px;background:#f8f9fa;
 }
 body.theme-excel .excel-cell-ref{
-  background:#fff;border:1px solid #d2d0ce;padding:2px 8px;min-
-
-width:54px;text-align:center;font-family:Consolas,monospace;font-
-
-size:11px;color:#323130;
+  background:#fff;border:1px solid #d2d0ce;padding:2px 8px;min-width:54px;text-align:center;font-family:Consolas,monospace;font-size:11px;color:#323130;
 }
 body.theme-excel .excel-fx{
-  color:#605e5c;font-style:italic;font-weight:700;font-family:serif;padding:0 
-
-4px;
+  color:#605e5c;font-style:italic;font-weight:700;font-family:serif;padding:0 4px;
 }
 body.theme-excel .excel-formula-input{
-  flex:1;background:#fff;border:1px solid #d2d0ce;padding:2px 8px;font-
-
-size:12px;color:#201f1e;
+  flex:1;background:#fff;border:1px solid #d2d0ce;padding:2px 8px;font-size:12px;color:#201f1e;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
 
-body.theme-excel .app{max-width:100%;margin:0;padding:0;gap:0;grid-
-
-template-columns:270px minmax(0,1fr)}
+body.theme-excel .app{max-width:100%;margin:0;padding:0;gap:0;grid-template-columns:270px minmax(0,1fr)}
 body.theme-excel .panel,
-body.theme-excel .reader{border-radius:0;border:0;border-right:1px solid 
-
-#d2d0ce}
-body.theme-excel .sidebar{height:calc(100dvh - 
-
-98px);top:98px;background:#f8f9fa;padding:10px}
+body.theme-excel .reader{border-radius:0;border:0;border-right:1px solid #d2d0ce}
+body.theme-excel .sidebar{height:calc(100dvh - 98px);top:98px;background:#f8f9fa;padding:10px}
 body.theme-excel .book-item,
-body.theme-excel .home-card{border-radius:2px;padding:8px 10px;border-
-
-color:#e1dfdd;box-shadow:none}
+body.theme-excel .home-card{border-radius:2px;padding:8px 10px;border-color:#e1dfdd;box-shadow:none}
 body.theme-excel .book-cover{display:none}
-body.theme-excel .book-tag{border-
-
-radius:2px;background:#e8f3ec;color:#217346;border-color:#c6e0d0}
-body.theme-excel .reader-top{padding:8px 16px;border-
-
-radius:0;background:#f3f2f1;border-bottom:1px solid #d2d0ce}
+body.theme-excel .book-tag{border-radius:2px;background:#e8f3ec;color:#217346;border-color:#c6e0d0}
+body.theme-excel .reader-top{padding:8px 16px;border-radius:0;background:#f3f2f1;border-bottom:1px solid #d2d0ce}
 body.theme-excel .desktop-controls select,
 body.theme-excel .desktop-controls button,
 body.theme-excel .search-box input{border-radius:2px}
@@ -389,9 +213,7 @@ body.theme-excel .excel-col-bar{
   font-size:11px;color:#605e5c;font-weight:600;text-align:center;
   user-select:none;
 }
-body.theme-excel .excel-col-bar div{padding:3px 0;border-right:1px solid 
-
-#d2d0ce}
+body.theme-excel .excel-col-bar div{padding:3px 0;border-right:1px solid #d2d0ce}
 
 body.theme-excel .reading-area{
   max-width:100%;margin:0;padding:0 0 40px 0;
@@ -406,9 +228,7 @@ body.theme-excel .chapter-heading{
   background:#f8f9fa;border-bottom:1px solid #d2d0ce;
   display:flex;justify-content:space-between;align-items:center;
 }
-body.theme-excel .chapter-heading h1{font-size:14px;margin:0;font-
-
-weight:700;color:#217346}
+body.theme-excel .chapter-heading h1{font-size:14px;margin:0;font-weight:700;color:#217346}
 body.theme-excel .chapter-heading span{font-size:11px;color:#605e5c}
 
 body.theme-excel .content{
@@ -447,48 +267,30 @@ body.theme-excel .chapter-end-dock{
   box-shadow:none;
 }
 body.theme-excel .end-chapter-btns button{border-radius:2px}
-body.theme-excel .end-chapter-btns button.primary-next
-
-{background:#217346;border-color:#185c37}
+body.theme-excel .end-chapter-btns button.primary-next{background:#217346;border-color:#185c37}
 
 @media(max-width:820px){
   .mobile-only{display:inline-flex}
   .desktop-controls,.reader-top{display:none !important}
 
-  header{position:fixed;top:0;left:0;right:0;box-shadow:0 2px 10px rgba
-
-(0,0,0,.04)}
+  header{position:fixed;top:0;left:0;right:0;box-shadow:0 2px 10px rgba(0,0,0,.04)}
   header.ui-hidden{transform:translateY(-100%)}
-  body.theme-excel .excel-ribbon{position:fixed;top:calc(42px + var(--safe-
-
-top));left:0;right:0}
+  body.theme-excel .excel-ribbon{position:fixed;top:calc(42px + var(--safe-top));left:0;right:0}
   body.theme-excel .excel-ribbon.ui-hidden{transform:translateY(-220%)}
 
-  body.home-mode .app{display:block;margin:0;padding:calc(56px + var(--
-
-safe-top)) 0 calc(20px + var(--safe-bottom))}
-  body.theme-excel.home-mode .app{padding-top:calc(96px + var(--safe-
-
-top))}
+  body.home-mode .app{display:block;margin:0;padding:calc(56px + var(--safe-top)) 0 calc(20px + var(--safe-bottom))}
+  body.theme-excel.home-mode .app{padding-top:calc(96px + var(--safe-top))}
   body.home-mode .reader{display:none}
   body.home-mode .sidebar{
-    position:static;transform:none;width:100%;height:auto;min-height:calc
-
-(100dvh - 56px);
-    border-radius:0;border:0;box-
-
-shadow:none;background:transparent;padding:16px;
+    position:static;transform:none;width:100%;height:auto;min-height:calc(100dvh - 56px);
+    border-radius:0;border:0;box-shadow:none;background:transparent;padding:16px;
   }
   body.home-mode .sidebar-mobile-header{display:none}
   body.home-mode .mobile-bottom-bar{display:none !important}
   body.home-mode #mobileTopLibBtn{display:none !important}
 
-  body.reading-mode .app{display:block;margin:0;padding:0;max-
-
-width:100%}
-  body.reading-mode .reader{border:0;border-radius:0;min-
-
-height:100dvh;background:transparent}
+  body.reading-mode .app{display:block;margin:0;padding:0;max-width:100%}
+  body.reading-mode .reader{border:0;border-radius:0;min-height:100dvh;background:transparent}
   body.reading-mode .reading-area{
     padding:calc(68px + var(--safe-top)) 20px calc(36px + var(--safe-bottom));
     min-height:100dvh;
@@ -507,9 +309,7 @@ height:100dvh;background:transparent}
   body.reading-mode .sidebar.open{transform:translateX(0)}
   body.reading-mode .sidebar-mobile-header{
     display:flex;justify-content:space-between;align-items:center;
-    padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var
-
-(--line);
+    padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line);
     font-weight:700;font-size:16px;
   }
 
@@ -541,18 +341,10 @@ height:100dvh;background:transparent}
 
   .mobile-chapter-row{
     display:flex;align-items:center;justify-content:space-between;gap:8px;
-    padding-bottom:8px;border-bottom:1px solid var(--line);margin-
-
-bottom:6px;
+    padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:6px;
   }
-  .mobile-chapter-row button{padding:7px 14px;font-size:13px;font-
-
-weight:600;border-radius:8px}
-  .mobile-pct{font-size:12px;color:var(--muted);text-
-
-align:center;flex:1;overflow:hidden;text-overflow:ellipsis;white-
-
-space:nowrap}
+  .mobile-chapter-row button{padding:7px 14px;font-size:13px;font-weight:600;border-radius:8px}
+  .mobile-pct{font-size:12px;color:var(--muted);text-align:center;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
   .mobile-tools-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
   .mobile-tool-btn{
@@ -572,49 +364,31 @@ space:nowrap}
     box-shadow:0 -4px 24px rgba(0,0,0,.15);
   }
   .mobile-settings-sheet.open{transform:translateY(0)}
-  .sheet-row{display:flex;align-items:center;justify-content:space-
-
-between;gap:12px;margin-bottom:16px}
+  .sheet-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
   .sheet-row:last-child{margin-bottom:0}
-  .sheet-label{font-size:13px;font-weight:600;color:var(--muted);white-
-
-space:nowrap}
-  .font-stepper{display:flex;align-items:center;gap:10px;flex:1;justify-
-
-content:flex-end}
+  .sheet-label{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap}
+  .font-stepper{display:flex;align-items:center;gap:10px;flex:1;justify-content:flex-end}
   .font-stepper button{padding:8px 18px;font-weight:700;font-size:15px}
   .font-val{min-width:44px;text-align:center;font-weight:700;font-size:14px}
 
   .theme-pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
   .theme-pill{
     width:36px;height:36px;border-radius:50%;border:2px solid var(--line);
-    padding:0;position:relative;display:inline-flex;align-items:center;justify-
-
-content:center;
+    padding:0;position:relative;display:inline-flex;align-items:center;justify-content:center;
     font-size:9px;font-weight:800;color:#fff;
   }
-  .theme-pill.active{border-color:var(--accent);transform:scale(1.1);box-
-
-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--accent)}
+  .theme-pill.active{border-color:var(--accent);transform:scale(1.1);box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--accent)}
 }
 </style>
 </head>
 <body class="home-mode">
 
-<div class="progress-wrap"><div class="progress-bar" 
-
-id="progressBar"></div></div>
+<div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
 
 <header id="topHeader">
-  <div class="brand" id="brandHomeBtn" title="返回書庫首頁"><span 
-
-id="brandMainText">談戀愛文學</span> <small id="headerBookName">· 
-
-共享書庫</small></div>
+  <div class="brand" id="brandHomeBtn" title="返回書庫首頁"><span id="brandMainText">談戀愛文學</span> <small id="headerBookName">· 共享書庫</small></div>
   <div class="header-right">
-    <button class="mobile-only" id="mobileTopLibBtn" style="padding:6px 
-
-10px;font-size:13px">📚 書庫</button>
+    <button class="mobile-only" id="mobileTopLibBtn" style="padding:6px 10px;font-size:13px">📚 書庫</button>
   </div>
 </header>
 
@@ -633,9 +407,7 @@ id="brandMainText">談戀愛文學</span> <small id="headerBookName">·
   <div class="excel-formula-row">
     <div class="excel-cell-ref" id="excelCellRef">B2</div>
     <div class="excel-fx">fx</div>
-    <div class="excel-formula-input" id="excelFormulaText">=VLOOKUP("專
-
-案進度彙整表", 資料清單!A:D, 2, FALSE)</div>
+    <div class="excel-formula-input" id="excelFormulaText">=VLOOKUP("專案進度彙整表", 資料清單!A:D, 2, FALSE)</div>
   </div>
 </div>
 
@@ -646,14 +418,8 @@ id="brandMainText">談戀愛文學</span> <small id="headerBookName">·
       <button id="closeLibBtn" style="padding:4px 10px">✕</button>
     </div>
     <div class="section-title">
-      <span>全部書單 <small id="bookCount" style="font-
-
-weight:400;color:var(--muted)">(0)</small></span>
-      <select id="filter" style="font-size:12px;padding:4px 8px;border-
-
-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--
-
-text)">
+      <span>全部書單 <small id="bookCount" style="font-weight:400;color:var(--muted)">(0)</small></span>
+      <select id="filter" style="font-size:12px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text)">
         <option value="all">全部小說</option>
         <option value="fav">我的收藏</option>
       </select>
@@ -662,18 +428,12 @@ text)">
       <input type="text" id="bookSearch" placeholder="搜尋書名或標籤...">
     </div>
     <div class="loading-bar" id="loadingBar">正在下載並解析小說章節...</div>
-    <div class="book-list" id="bookList"><div class="empty">正在載入共享書
-
-櫃...</div></div>
+    <div class="book-list" id="bookList"><div class="empty">正在載入共享書櫃...</div></div>
 
     <div class="local-import-wrap">
       <label class="upload-mini">
         ＋ 匯入本機檔案（僅自己可見）
-        <input id="localFileInput" type="file" multiple 
-
-accept=".txt,.docx,text/plain,application/vnd.openxmlformats-
-
-officedocument.wordprocessingml.document">
+        <input id="localFileInput" type="file" multiple accept=".txt,.docx,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
       </label>
     </div>
   </aside>
@@ -682,14 +442,10 @@ officedocument.wordprocessingml.document">
     <div class="reader-top">
       <div>
         <div class="reader-title" id="bookTitle">歡迎來到談戀愛文學</div>
-        <div class="reader-sub" id="chapterMeta">點選任意小說即可開始閱讀
-
-</div>
+        <div class="reader-sub" id="chapterMeta">點選任意小說即可開始閱讀</div>
       </div>
       <div class="desktop-controls">
-        <button id="desktopHomeBtn" style="display:none">🏠 回書架首頁
-
-</button>
+        <button id="desktopHomeBtn" style="display:none">🏠 回書架首頁</button>
         <label for="fontSize">字體</label>
         <select id="fontSize">
           <option value="16">16px</option>
@@ -717,9 +473,7 @@ officedocument.wordprocessingml.document">
     <section class="home-welcome" id="homeWelcome">
       <div class="home-hero">
         <h1>談戀愛文學・書櫃</h1>
-        <p>自由挑選你想閱讀的小說，系統會自動為你記住每本書看到哪一章與哪一
-
-段落。</p>
+        <p>自由挑選你想閱讀的小說，系統會自動為你記住每本書看到哪一章與哪一段落。</p>
       </div>
       <div class="home-grid" id="homeGrid"></div>
     </section>
@@ -737,25 +491,15 @@ officedocument.wordprocessingml.document">
       <div class="content" id="content"></div>
 
       <div class="chapter-end-dock" id="chapterEndDock">
-        <div class="end-progress-label" id="endProgressText">第 1 / 1 章 · 全書
-
-進度 0.0%</div>
+        <div class="end-progress-label" id="endProgressText">第 1 / 1 章 · 全書進度 0.0%</div>
         <div class="end-chapter-btns">
           <button id="endPrevBtn" disabled>← 上一章</button>
-          <button id="endNextBtn" class="primary-next" disabled>下一章 
-
-→</button>
+          <button id="endNextBtn" class="primary-next" disabled>下一章 →</button>
         </div>
         <div class="end-quick-tools">
-          <button id="endLibBtn"><span class="ico">📚</span><span>書庫
-
-</span></button>
-          <button id="endDirBtn"><span class="ico">📑</span><span>目錄
-
-</span></button>
-          <button id="endSetBtn"><span class="ico">Aa</span><span>閱讀設
-
-定</span></button>
+          <button id="endLibBtn"><span class="ico">📚</span><span>書庫</span></button>
+          <button id="endDirBtn"><span class="ico">📑</span><span>目錄</span></button>
+          <button id="endSetBtn"><span class="ico">Aa</span><span>閱讀設定</span></button>
         </div>
       </div>
     </article>
@@ -769,15 +513,9 @@ officedocument.wordprocessingml.document">
     <button id="mNextBtn" disabled>下一章 →</button>
   </div>
   <div class="mobile-tools-row">
-    <button class="mobile-tool-btn" id="mLibBtn"><span 
-
-class="ico">📚</span><span>書庫</span></button>
-    <button class="mobile-tool-btn" id="mDirBtn"><span 
-
-class="ico">📑</span><span>目錄</span></button>
-    <button class="mobile-tool-btn" id="mSetBtn"><span 
-
-class="ico">Aa</span><span>閱讀設定</span></button>
+    <button class="mobile-tool-btn" id="mLibBtn"><span class="ico">📚</span><span>書庫</span></button>
+    <button class="mobile-tool-btn" id="mDirBtn"><span class="ico">📑</span><span>目錄</span></button>
+    <button class="mobile-tool-btn" id="mSetBtn"><span class="ico">Aa</span><span>閱讀設定</span></button>
   </div>
 </nav>
 
@@ -793,24 +531,12 @@ class="ico">Aa</span><span>閱讀設定</span></button>
   <div class="sheet-row">
     <span class="sheet-label">背景顏色</span>
     <div class="theme-pills" id="themePills">
-      <button class="theme-pill" data-theme="pink" 
-
-style="background:#f8eeee" title="柔粉"></button>
-      <button class="theme-pill" data-theme="paper" 
-
-style="background:#f5f1e9" title="米白"></button>
-      <button class="theme-pill" data-theme="white" 
-
-style="background:#ffffff" title="純白"></button>
-      <button class="theme-pill" data-theme="green" 
-
-style="background:#e3ede0" title="護眼綠"></button>
-      <button class="theme-pill" data-theme="dark" 
-
-style="background:#181a19" title="夜間"></button>
-      <button class="theme-pill" data-theme="excel" 
-
-style="background:#217346" title="Excel 摸魚">XLS</button>
+      <button class="theme-pill" data-theme="pink" style="background:#f8eeee" title="柔粉"></button>
+      <button class="theme-pill" data-theme="paper" style="background:#f5f1e9" title="米白"></button>
+      <button class="theme-pill" data-theme="white" style="background:#ffffff" title="純白"></button>
+      <button class="theme-pill" data-theme="green" style="background:#e3ede0" title="護眼綠"></button>
+      <button class="theme-pill" data-theme="dark" style="background:#181a19" title="夜間"></button>
+      <button class="theme-pill" data-theme="excel" style="background:#217346" title="Excel 摸魚">XLS</button>
     </div>
   </div>
 </div>
@@ -823,38 +549,24 @@ style="background:#217346" title="Excel 摸魚">XLS</button>
     <button id="closeDrawerBtn" style="padding:4px 10px">✕</button>
   </div>
   <div class="drawer-search">
-    <input type="text" id="chapterSearch" placeholder="搜尋章節名稱或關鍵
-
-字...">
+    <input type="text" id="chapterSearch" placeholder="搜尋章節名稱或關鍵字...">
   </div>
   <div class="chapter-list" id="chapterList"></div>
 </aside>
 
 <div class="toast" id="toast"></div>
 
-<script 
-
-src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.brow
-
-ser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
 <script>
-const DB_NAME = 'loveread-shared-v1', STORE_STATE = 'user_state', 
-
-STORE_LOCAL = 'local_books';
+const DB_NAME = 'loveread-shared-v1', STORE_STATE = 'user_state', STORE_LOCAL = 'local_books';
 let db, catalog = [], userStates = {}, rawTextCache = {};
-let currentBook = null, currentChapters = [], currentChapter = 0, currentPara 
-
-= 0;
+let currentBook = null, currentChapters = [], currentChapter = 0, currentPara = 0;
 let scrollTimer = null, isRestoringScroll = false;
-let currentFontSize = 20, currentTheme = 'pink', uiVisible = true, lastScrollY 
-
-= 0;
+let currentFontSize = 20, currentTheme = 'pink', uiVisible = true, lastScrollY = 0;
 
 const $ = id => document.getElementById(id);
 const isMobile = () => window.innerWidth <= 820;
-const yieldUI = () => new Promise(r => requestAnimationFrame(() => 
-
-setTimeout(r, 0)));
+const yieldUI = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
 
 function toast(msg) {
   const t = $('toast');
@@ -867,15 +579,9 @@ function toast(msg) {
 function updateBrandHeader() {
   if (currentTheme === 'excel') {
     $('brandMainText').textContent = '業務進度彙整表_2026Q4.xlsx';
-    $('headerBookName').textContent = currentBook ? `- [工作表
-
-${currentChapter + 1}]` : '- 已儲存';
-    $('excelFormulaText').textContent = currentBook && currentChapters
-
-[currentChapter]
-      ? `=TEXTJOIN(" ", TRUE, "${currentChapters[currentChapter].title}", A
-
-${currentPara + 2}:C${currentPara + 2})`
+    $('headerBookName').textContent = currentBook ? `- [工作表${currentChapter + 1}]` : '- 已儲存';
+    $('excelFormulaText').textContent = currentBook && currentChapters[currentChapter]
+      ? `=TEXTJOIN(" ", TRUE, "${currentChapters[currentChapter].title}", A${currentPara + 2}:C${currentPara + 2})`
       : '=SUMIFS(業績明細!D:D, 區域!A:A, "中區")';
   } else {
     $('brandMainText').textContent = '談戀愛文學';
@@ -920,12 +626,8 @@ function openDB() {
     const r = indexedDB.open(DB_NAME, 1);
     r.onupgradeneeded = () => {
       const d = r.result;
-      if (!d.objectStoreNames.contains(STORE_STATE)) d.createObjectStore
-
-(STORE_STATE, { keyPath: 'id' });
-      if (!d.objectStoreNames.contains(STORE_LOCAL)) d.createObjectStore
-
-(STORE_LOCAL, { keyPath: 'id' });
+      if (!d.objectStoreNames.contains(STORE_STATE)) d.createObjectStore(STORE_STATE, { keyPath: 'id' });
+      if (!d.objectStoreNames.contains(STORE_LOCAL)) d.createObjectStore(STORE_LOCAL, { keyPath: 'id' });
     };
     r.onsuccess = () => { db = r.result; resolve(db); };
     r.onerror = () => reject(r.error);
@@ -946,9 +648,7 @@ async function getDB() {
 async function getAllFromStore(storeName) {
   const database = await getDB();
   return new Promise((resolve, reject) => {
-    const r = database.transaction(storeName).objectStore(storeName).getAll
-
-();
+    const r = database.transaction(storeName).objectStore(storeName).getAll();
     r.onsuccess = () => resolve(r.result);
     r.onerror = () => reject(r.error);
   });
@@ -974,9 +674,7 @@ async function deleteFromStore(storeName, id) {
 }
 
 function getUserState(bookId) {
-  return userStates[bookId] || { id: bookId, progress: 0, paraProgress: 0, 
-
-percent: '0.0', favorite: false, updated: 0 };
+  return userStates[bookId] || { id: bookId, progress: 0, paraProgress: 0, percent: '0.0', favorite: false, updated: 0 };
 }
 
 async function saveUserState(bookId, patch) {
@@ -1025,12 +723,8 @@ async function makeChaptersAsync(raw, onProgress) {
   const totalLines = lines.length;
 
   const patterns = [
-    /^(?:第[〇零一二三四五六七八九十百千\d]+[章回節卷部篇集話话].{0,45}|序章|
-
-楔子|前言|後記|番外(?:篇)?(?:.{0,35})?)$/,
-    /^(?:chapter|chap\.?)\s*[\d〇零一二三四五六七八九十百千ivxlcdm]+(?:\s*[:：
-
-.v\-—]\s*.*)?$/i,
+    /^(?:第[〇零一二三四五六七八九十百千\d]+[章回節卷部篇集話话].{0,45}|序章|楔子|前言|後記|番外(?:篇)?(?:.{0,35})?)$/,
+    /^(?:chapter|chap\.?)\s*[\d〇零一二三四五六七八九十百千ivxlcdm]+(?:\s*[:：.v\-—]\s*.*)?$/i,
     /^第\s*\d+\s*(?:章|回|節|卷|話|话)(?:\s*[:：、.．\-—]\s*.*)?$/,
     /^\s*[\(（]\s*\d+\s*[\)）]\s*$/,
     /^[☆★◆◇●○■□▲△▼▽※＊*]\s*[.,、.．:：\-\s]*\d+.{0,40}$/,
@@ -1042,9 +736,7 @@ async function makeChaptersAsync(raw, onProgress) {
     if (/[。！？；“"‘’“”「」『』]/g.test(s)) return false;
     if (/^【.*】$/.test(s)) {
       const inner = s.slice(1, -1).trim();
-      if (/^(?:第[〇零一二三四五六七八九十百千\d]+[章回節卷部篇集話话].{0,30}|序
-
-章|楔子|前言|後記|番外(?:篇)?(?:.{0,25})?|\d{1,4})$/.test(inner)) {
+      if (/^(?:第[〇零一二三四五六七八九十百千\d]+[章回節卷部篇集話话].{0,30}|序章|楔子|前言|後記|番外(?:篇)?(?:.{0,25})?|\d{1,4})$/.test(inner)) {
         return true;
       }
       return false;
@@ -1067,9 +759,7 @@ async function makeChaptersAsync(raw, onProgress) {
   }
 
   let firstNonEmpty = 0;
-  while (firstNonEmpty < totalLines && !lines[firstNonEmpty]) 
-
-firstNonEmpty++;
+  while (firstNonEmpty < totalLines && !lines[firstNonEmpty]) firstNonEmpty++;
   let lastNonEmpty = totalLines - 1;
   while (lastNonEmpty >= 0 && !lines[lastNonEmpty]) lastNonEmpty--;
 
@@ -1088,9 +778,7 @@ firstNonEmpty++;
         while (idx < fullStr.length) {
           let nextIdx = fullStr.indexOf('\n', idx + 7000);
           if (nextIdx === -1) nextIdx = fullStr.length;
-          autoChapters.push({ title: `第 ${partNum} 節`, text: fullStr.slice(idx, 
-
-nextIdx).trim() });
+          autoChapters.push({ title: `第 ${partNum} 節`, text: fullStr.slice(idx, nextIdx).trim() });
           idx = nextIdx + 1;
           partNum++;
         }
@@ -1127,9 +815,7 @@ function renderLibrary() {
   const shown = catalog.filter(b => {
     const st = getUserState(b.id);
     if (filter === 'fav' && !st.favorite) return false;
-    if (kw && !b.title.toLowerCase().includes(kw) && !b.tags.some(t => 
-
-t.toLowerCase().includes(kw))) return false;
+    if (kw && !b.title.toLowerCase().includes(kw) && !b.tags.some(t => t.toLowerCase().includes(kw))) return false;
     return true;
   });
 
@@ -1138,15 +824,11 @@ t.toLowerCase().includes(kw))) return false;
   if (!shown.length) {
     let emptyHtml = '';
     if (filter === 'fav') {
-      emptyHtml = '<div class="empty">還沒有收藏談戀愛的小說唷～
-
-<br><small>快去幫喜歡的小說點擊星星★吧！</small></div>';
+      emptyHtml = '<div class="empty">還沒有收藏談戀愛的小說唷～<br><small>快去幫喜歡的小說點擊星星★吧！</small></div>';
     } else if (kw) {
       emptyHtml = '<div class="empty">找不到符合條件的小說</div>';
     } else {
-      emptyHtml = '<div class="empty">目前書櫃空空如也，快來新增或匯入小說
-
-吧！</div>';
+      emptyHtml = '<div class="empty">目前書櫃空空如也，快來新增或匯入小說吧！</div>';
     }
 
     list.innerHTML = emptyHtml;
@@ -1160,9 +842,7 @@ t.toLowerCase().includes(kw))) return false;
   shown.forEach(b => {
     const st = getUserState(b.id);
     const pct = st.percent || '0.0';
-    const statusText = st.updated > 0 ? `已讀 ${pct}% · 第 ${(st.progress || 0) + 
-
-1} 章` : '點擊開始閱讀';
+    const statusText = st.updated > 0 ? `已讀 ${pct}% · 第 ${(st.progress || 0) + 1} 章` : '點擊開始閱讀';
 
     const item = document.createElement('div');
     item.className = 'book-item' + (currentBook?.id === b.id ? ' active' : '');
@@ -1172,9 +852,7 @@ t.toLowerCase().includes(kw))) return false;
     if (b.cover) {
       const img = document.createElement('img');
       img.src = b.cover;
-      img.onerror = () => { img.remove(); cover.textContent = b.title.slice(0, 4); 
-
-};
+      img.onerror = () => { img.remove(); cover.textContent = b.title.slice(0, 4); };
       cover.append(img);
     } else {
       cover.textContent = b.title.slice(0, 4);
@@ -1250,13 +928,9 @@ t.toLowerCase().includes(kw))) return false;
     cardInfo.className = 'book-main';
     cardInfo.innerHTML = `
       <div class="book-name">${b.title}</div>
-      <div class="book-tags">${b.tags.map(t => `<span class="book-tag">
-
-${t}</span>`).join('')}</div>
+      <div class="book-tags">${b.tags.map(t => `<span class="book-tag">${t}</span>`).join('')}</div>
       <div class="book-meta">${statusText}</div>
-      <div class="book-progress-mini"><div style="width:
-
-${pct}%"></div></div>
+      <div class="book-progress-mini"><div style="width:${pct}%"></div></div>
     `;
     card.append(cardCover, cardInfo);
     homeGrid.append(card);
@@ -1274,9 +948,7 @@ async function openBook(id) {
   try {
     let raw = '';
     if (book.isLocal) {
-      raw = book.rawText || (book.chapters ? book.chapters.map(c => c.title + 
-
-'\n' + c.text).join('\n') : '');
+      raw = book.rawText || (book.chapters ? book.chapters.map(c => c.title + '\n' + c.text).join('\n') : '');
     } else if (rawTextCache[book.id]) {
       raw = rawTextCache[book.id];
     } else {
@@ -1286,9 +958,7 @@ async function openBook(id) {
 
       const ab = await res.arrayBuffer();
       if (book.file.toLowerCase().endsWith('.docx')) {
-        if (!window.mammoth) throw new Error('Word 解析元件載入中，請稍後再
-
-試');
+        if (!window.mammoth) throw new Error('Word 解析元件載入中，請稍後再試');
         const result = await mammoth.extractRawText({ arrayBuffer: ab });
         raw = result.value;
       } else {
@@ -1333,9 +1003,7 @@ async function renderChapter(restoreParagraph = false) {
   $('bookTitle').textContent = currentBook.title;
   updateBrandHeader();
   $('chapterTitle').textContent = c.title;
-  $('chapterNumber').textContent = `第 ${currentChapter + 1} / 
-
-${currentChapters.length} 章`;
+  $('chapterNumber').textContent = `第 ${currentChapter + 1} / ${currentChapters.length} 章`;
 
   const content = $('content');
   content.replaceChildren();
@@ -1368,12 +1036,8 @@ ${currentChapters.length} 章`;
   updateProgressUI(totalParas);
 
   isRestoringScroll = true;
-  if (restoreParagraph && currentPara > 0 && content.children[currentPara]) 
-
-{
-    content.children[currentPara].scrollIntoView({ behavior: 'auto', block: 'start' 
-
-});
+  if (restoreParagraph && currentPara > 0 && content.children[currentPara]) {
+    content.children[currentPara].scrollIntoView({ behavior: 'auto', block: 'start' });
   } else {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
@@ -1384,28 +1048,18 @@ ${currentChapters.length} 章`;
 
 function updateProgressUI(totalParas) {
   if (!currentBook) return;
-  const pct = calcBookPercent(currentChapters.length, currentChapter, 
-
-currentPara, totalParas);
+  const pct = calcBookPercent(currentChapters.length, currentChapter, currentPara, totalParas);
   $('progressBar').style.width = pct + '%';
-  $('mBottomProgress').textContent = `第 ${currentChapter + 1}/
-
-${currentChapters.length} 章 (${pct}%)`;
-  $('endProgressText').textContent = `第 ${currentChapter + 1} / 
-
-${currentChapters.length} 章 · 全書進度 ${pct}%`;
-  $('chapterMeta').textContent = `共 ${currentChapters.length} 章 · 總進度 
-
-${pct}%`;
+  $('mBottomProgress').textContent = `第 ${currentChapter + 1}/${currentChapters.length} 章 (${pct}%)`;
+  $('endProgressText').textContent = `第 ${currentChapter + 1} / ${currentChapters.length} 章 · 全書進度 ${pct}%`;
+  $('chapterMeta').textContent = `共 ${currentChapters.length} 章 · 總進度 ${pct}%`;
   $('excelCellRef').textContent = `A${currentPara + 2}`;
   updateBrandHeader();
 }
 
 async function persistReadingState(totalParas) {
   if (!currentBook) return;
-  const pct = calcBookPercent(currentChapters.length, currentChapter, 
-
-currentPara, totalParas);
+  const pct = calcBookPercent(currentChapters.length, currentChapter, currentPara, totalParas);
   await saveUserState(currentBook.id, {
     progress: currentChapter,
     paraProgress: currentPara,
@@ -1468,9 +1122,7 @@ $('readingArea').addEventListener('click', e => {
   const sel = window.getSelection();
   if (sel && sel.toString().length > 0) return;
 
-  const x = e.clientX, w = window.innerWidth, stepH = window.innerHeight * 
-
-0.78;
+  const x = e.clientX, w = window.innerWidth, stepH = window.innerHeight * 0.78;
   if (x < w * 0.28) window.scrollBy({ top: -stepH, behavior: 'smooth' });
   else if (x > w * 0.72) window.scrollBy({ top: stepH, behavior: 'smooth' });
   else {
@@ -1495,9 +1147,7 @@ $('mPrevBtn').onclick = $('endPrevBtn').onclick = () => step(-1);
 $('mNextBtn').onclick = $('endNextBtn').onclick = () => step(1);
 $('filter').onchange = renderLibrary;
 $('bookSearch').oninput = renderLibrary;
-$('brandHomeBtn').onclick = $('desktopHomeBtn').onclick = 
-
-switchToHomeView;
+$('brandHomeBtn').onclick = $('desktopHomeBtn').onclick = switchToHomeView;
 
 $('localFileInput').onchange = async e => {
   const files = Array.from(e.target.files);
@@ -1522,9 +1172,7 @@ $('localFileInput').onchange = async e => {
       if (!raw.trim()) continue;
       const chapters = await makeChaptersAsync(raw);
       const id = 'local-' + crypto.randomUUID();
-      await putToStore(STORE_LOCAL, { id, title: file.name.replace(/\.(txt|
-
-docx)$/i, ''), rawText: raw, chapters });
+      await putToStore(STORE_LOCAL, { id, title: file.name.replace(/\.(txt|docx)$/i, ''), rawText: raw, chapters });
       lastId = id;
     } catch (err) {
       toast(`匯入「${file.name}」失敗`);
@@ -1577,9 +1225,7 @@ function renderChapterDrawerList(keyword) {
   const frag = document.createDocumentFragment();
 
   currentChapters.forEach((c, idx) => {
-    if (kw && !c.title.toLowerCase().includes(kw) && !String(idx + 1).includes
-
-(kw)) return;
+    if (kw && !c.title.toLowerCase().includes(kw) && !String(idx + 1).includes(kw)) return;
     const item = document.createElement('div');
     item.className = 'chapter-item' + (idx === currentChapter ? ' active' : '');
     const titleSpan = document.createElement('span');
@@ -1596,50 +1242,28 @@ function renderChapterDrawerList(keyword) {
     frag.append(item);
   });
 
-  if (!frag.children.length) list.innerHTML = '<div class="empty">找不到符合的
-
-章節</div>';
+  if (!frag.children.length) list.innerHTML = '<div class="empty">找不到符合的章節</div>';
   else list.append(frag);
 }
 
-$('chapterListBtn').onclick = $('mDirBtn').onclick = $('endDirBtn').onclick = 
-
-openDrawer;
-$('mobileTopLibBtn').onclick = $('mLibBtn').onclick = $('endLibBtn').onclick = 
-
-openMobileLibrary;
+$('chapterListBtn').onclick = $('mDirBtn').onclick = $('endDirBtn').onclick = openDrawer;
+$('mobileTopLibBtn').onclick = $('mLibBtn').onclick = $('endLibBtn').onclick = openMobileLibrary;
 $('mSetBtn').onclick = $('endSetBtn').onclick = openMobileSettings;
-$('closeLibBtn').onclick = $('closeDrawerBtn').onclick = 
-
-$('globalBackdrop').onclick = closeAllModals;
+$('closeLibBtn').onclick = $('closeDrawerBtn').onclick = $('globalBackdrop').onclick = closeAllModals;
 $('chapterSearch').oninput = e => renderChapterDrawerList(e.target.value);
 
 const themes = {
-  pink:  ['#f8eeee', '#fff8f8', '#493b3d', '#998285', '#eedfe1', '#a87982', 
-
-'#f5e8e8'],
-  paper: ['#f5f1e9', '#fffdf8', '#39352f', '#8c857b', '#e9e2d7', '#8b7355', 
-
-'#f7f2e9'],
-  white: ['#f7f7f7', '#ffffff', '#2c2c2c', '#888888', '#eaeaea', '#555555', 
-
-'#f2f2f2'],
-  green: ['#e3ede0', '#f1f6ef', '#2f3e32', '#758577', '#d5e2d1', '#567558', 
-
-'#e6efe3'],
-  dark:  ['#181a19', '#222523', '#dcded8', '#949c94', '#333834', '#9eb384', 
-
-'#2b2f2c'],
-  excel: ['#ffffff', '#f8f9fa', '#201f1e', '#605e5c', '#d2d0ce', '#217346', 
-
-'#e8f3ec']
+  pink:  ['#f8eeee', '#fff8f8', '#493b3d', '#998285', '#eedfe1', '#a87982', '#f5e8e8'],
+  paper: ['#f5f1e9', '#fffdf8', '#39352f', '#8c857b', '#e9e2d7', '#8b7355', '#f7f2e9'],
+  white: ['#f7f7f7', '#ffffff', '#2c2c2c', '#888888', '#eaeaea', '#555555', '#f2f2f2'],
+  green: ['#e3ede0', '#f1f6ef', '#2f3e32', '#758577', '#d5e2d1', '#567558', '#e6efe3'],
+  dark:  ['#181a19', '#222523', '#dcded8', '#949c94', '#333834', '#9eb384', '#2b2f2c'],
+  excel: ['#ffffff', '#f8f9fa', '#201f1e', '#605e5c', '#d2d0ce', '#217346', '#e8f3ec']
 };
 
 function applyFontSize(size) {
   currentFontSize = Math.min(34, Math.max(15, Number(size) || 20));
-  document.documentElement.style.setProperty('--reader-size', 
-
-currentFontSize + 'px');
+  document.documentElement.style.setProperty('--reader-size', currentFontSize + 'px');
   $('fontSize').value = String(currentFontSize);
   $('mFontVal').textContent = currentFontSize + 'px';
   localStorage.setItem('loveread-fontsize', currentFontSize);
@@ -1648,15 +1272,11 @@ currentFontSize + 'px');
 function applyTheme(key) {
   currentTheme = themes[key] ? key : 'pink';
   const v = themes[currentTheme];
-  ['--bg', '--panel', '--text', '--muted', '--line', '--accent', '--hover'].forEach((k, i) 
-
-=> {
+  ['--bg', '--panel', '--text', '--muted', '--line', '--accent', '--hover'].forEach((k, i) => {
     document.documentElement.style.setProperty(k, v[i]);
   });
   document.body.classList.toggle('theme-excel', currentTheme === 'excel');
-  document.querySelector('meta[name="theme-color"]').setAttribute
-
-('content', currentTheme === 'excel' ? '#217346' : v[0]);
+  document.querySelector('meta[name="theme-color"]').setAttribute('content', currentTheme === 'excel' ? '#217346' : v[0]);
   $('theme').value = currentTheme;
   document.querySelectorAll('.theme-pill').forEach(pill => {
     pill.classList.toggle('active', pill.dataset.theme === currentTheme);
